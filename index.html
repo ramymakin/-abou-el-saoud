@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتب أبو السعود | محامون ومستشارون</title>
+<!-- Fonts: device system stack only — fully self-contained, no external requests -->
+<style>
+  :root{
+    --ink:#16202e; --ink-2:#22303f; --gold:#b08d57; --gold-2:#977240;
+    --bg:#f7f5f1; --surface:#ffffff; --surface-2:#fbfaf6;
+    --line:#e7e1d6; --text:#3b3731; --muted:#6e675e;
+    --font-display:-apple-system,system-ui,'Geeza Pro','Segoe UI',Tahoma,sans-serif;
+    --font-body:-apple-system,system-ui,'Geeza Pro','Segoe UI',Tahoma,Arial,sans-serif;
+    --nav-h:74px;
+  }
+  html[lang="en"]{
+    --font-display:Georgia,'Times New Roman',serif;
+    --font-body:-apple-system,system-ui,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-body);
+    color:var(--text);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4,.display{font-family:var(--font-display);color:var(--ink);line-height:1.25;font-weight:700;}
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;}
+
+  .container{max-width:1160px;margin:0 auto;padding:0 28px;}
+  section{padding:92px 0;}
+  section{scroll-margin-top:90px;}
+
+  /* ---------- Eyebrow / titles ---------- */
+  .eyebrow{
+    color:var(--gold-2);font-weight:500;font-size:.82rem;margin-bottom:14px;
+    display:inline-flex;align-items:center;gap:10px;font-family:var(--font-body);
+  }
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--gold);display:inline-block;}
+  html[lang="en"] .eyebrow{letter-spacing:3px;text-transform:uppercase;}
+  .section-title{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:18px;}
+  .section-intro{color:var(--muted);max-width:640px;font-size:1.05rem;}
+  .center{text-align:center;}
+  .center .eyebrow::before{display:none;}
+  .center .eyebrow{justify-content:center;}
+  .center .section-intro{margin-inline:auto;}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-block;padding:14px 30px;font-family:var(--font-body);
+    font-size:.95rem;font-weight:500;cursor:pointer;border:1px solid transparent;
+    transition:all .28s ease;border-radius:2px;
+  }
+  html[lang="en"] .btn{letter-spacing:1px;}
+  .btn-primary{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .btn-primary:hover{background:var(--gold);border-color:var(--gold);color:var(--ink);}
+  .btn-outline{background:transparent;color:var(--ink);border-color:var(--gold);}
+  .btn-outline:hover{background:var(--gold);color:#fff;}
+
+  /* ---------- Brand mark ---------- */
+  .brand-mark{width:42px;height:42px;flex-shrink:0;}
+
+  /* ---------- Navbar ---------- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(247,245,241,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);transition:box-shadow .3s ease;
+  }
+  .nav.scrolled{box-shadow:0 6px 26px rgba(22,32,46,.08);}
+  .nav-inner{height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand-text .b-name{font-family:var(--font-display);font-size:1.32rem;font-weight:700;color:var(--ink);line-height:1.1;}
+  .brand-text .b-tag{font-size:.66rem;color:var(--gold-2);font-family:var(--font-body);}
+  html[lang="en"] .brand-text .b-tag{letter-spacing:2px;text-transform:uppercase;}
+  .nav-right{display:flex;align-items:center;gap:30px;}
+  .nav-links{display:flex;align-items:center;gap:30px;list-style:none;}
+  .nav-links a{font-size:.95rem;color:var(--ink-2);position:relative;padding:4px 0;font-family:var(--font-body);}
+  .nav-links a::after{content:"";position:absolute;bottom:-2px;inset-inline-start:0;width:0;height:1.5px;background:var(--gold);transition:width .28s ease;}
+  .nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+  .lang-btn{
+    background:transparent;border:1px solid var(--gold);color:var(--gold-2);
+    padding:7px 15px;border-radius:2px;cursor:pointer;font-family:var(--font-body);
+    font-size:.85rem;font-weight:500;transition:all .25s ease;min-width:54px;
+  }
+  .lang-btn:hover{background:var(--gold);color:#fff;}
+  .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;}
+  .hamburger span{width:24px;height:2px;background:var(--ink);transition:.3s;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:calc(var(--nav-h) + 70px) 0 96px;text-align:center;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(176,141,87,.07), transparent 60%),
+      linear-gradient(180deg,#faf8f4,var(--bg));
+  }
+  .hero-mark{width:150px;height:150px;margin:0 auto 26px;}
+  .hero-eyebrow{color:var(--gold-2);font-size:.85rem;margin-bottom:18px;font-family:var(--font-body);}
+  html[lang="en"] .hero-eyebrow{letter-spacing:4px;text-transform:uppercase;}
+  .hero-name{font-size:clamp(2.6rem,6.5vw,4.6rem);margin-bottom:14px;letter-spacing:0;}
+  .hero-tag{color:var(--gold-2);font-size:clamp(1rem,2.2vw,1.3rem);margin-bottom:26px;font-family:var(--font-body);font-weight:500;}
+  html[lang="en"] .hero-tag{letter-spacing:5px;text-transform:uppercase;}
+  .hero-divider{width:60px;height:1px;background:var(--gold);margin:0 auto 26px;}
+  .hero-statement{max-width:620px;margin:0 auto 38px;font-size:1.16rem;color:var(--text);line-height:1.85;}
+  .hero-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+
+  /* ---------- About ---------- */
+  .about{background:var(--surface);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .about-body p{margin-bottom:18px;color:var(--text);}
+  .about-body p:last-child{color:var(--muted);}
+  .values{display:grid;grid-template-columns:1fr 1fr;gap:30px 34px;}
+  .value{}
+  .value-mark{width:14px;height:14px;background:var(--gold);transform:rotate(45deg);margin-bottom:16px;}
+  .value h4{font-size:1.2rem;margin-bottom:8px;}
+  .value p{font-size:.93rem;color:var(--muted);line-height:1.7;}
+
+  /* ---------- Credo band ---------- */
+  .credo{background:var(--ink);color:#e9e4da;text-align:center;position:relative;overflow:hidden;}
+  .credo::before{
+    content:"\201D";position:absolute;top:-30px;inset-inline-start:50%;transform:translateX(-50%);
+    font-family:Georgia,serif;font-size:14rem;color:rgba(176,141,87,.18);line-height:1;
+  }
+  .credo-text{font-family:var(--font-display);font-size:clamp(1.4rem,3vw,2.1rem);max-width:820px;margin:0 auto 22px;color:#f3eee4;line-height:1.6;position:relative;}
+  .credo-attr{color:var(--gold);font-size:.85rem;font-family:var(--font-body);}
+  html[lang="en"] .credo-attr{letter-spacing:3px;text-transform:uppercase;}
+
+  /* ---------- Practice ---------- */
+  .practice{background:var(--bg);}
+  .practice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:54px;}
+  .pcard{
+    background:var(--surface);border:1px solid var(--line);padding:38px 32px;
+    border-radius:3px;transition:all .3s ease;position:relative;
+  }
+  .pcard::before{content:"";position:absolute;top:0;inset-inline-start:0;width:100%;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:inline-start;transition:transform .35s ease;}
+  .pcard:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(22,32,46,.09);}
+  .pcard:hover::before{transform:scaleX(1);}
+  .pnum{font-family:var(--font-display);font-size:2.4rem;color:var(--gold);font-weight:700;display:block;margin-bottom:6px;line-height:1;}
+  .pnum-rule{width:34px;height:1px;background:var(--line);margin-bottom:20px;}
+  .pcard h3{font-size:1.4rem;margin-bottom:12px;}
+  .pcard p{font-size:.95rem;color:var(--muted);line-height:1.75;}
+
+  /* ---------- Team ---------- */
+  .team{background:var(--surface);}
+  .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:54px;}
+  .member{text-align:center;padding:34px 24px;border:1px solid var(--line);border-radius:3px;background:var(--surface-2);transition:all .3s ease;}
+  .member:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(22,32,46,.08);}
+  .avatar{width:104px;height:104px;border-radius:50%;margin:0 auto 22px;background:#f0ece3;border:1.5px solid var(--gold);overflow:hidden;display:flex;align-items:flex-end;justify-content:center;}
+  .avatar svg{width:74px;height:74px;}
+  .avatar svg circle,.avatar svg path{fill:rgba(22,32,46,.22);}
+  .member .m-name{font-family:var(--font-display);font-size:1.3rem;margin-bottom:6px;}
+  .member .m-role{color:var(--gold-2);font-size:.9rem;font-family:var(--font-body);}
+  html[lang="en"] .member .m-role{letter-spacing:1.5px;text-transform:uppercase;font-size:.8rem;}
+
+  /* ---------- Contact ---------- */
+  .contact{background:var(--bg);}
+  .contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;margin-top:50px;align-items:start;}
+  .field{margin-bottom:20px;}
+  .field label{display:block;font-size:.85rem;color:var(--ink-2);margin-bottom:8px;font-family:var(--font-body);font-weight:500;}
+  .field input,.field textarea{
+    width:100%;padding:13px 16px;border:1px solid var(--line);background:var(--surface);
+    font-family:var(--font-body);font-size:.95rem;color:var(--text);border-radius:2px;
+    transition:border-color .25s ease;
+  }
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--gold);}
+  .field textarea{resize:vertical;min-height:118px;}
+  #form-note{font-size:.92rem;margin-top:6px;min-height:20px;font-family:var(--font-body);}
+  .info-list{list-style:none;margin-bottom:30px;}
+  .info-item{display:flex;gap:16px;align-items:flex-start;margin-bottom:24px;}
+  .info-icon{width:42px;height:42px;flex-shrink:0;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .info-icon svg{width:19px;height:19px;stroke:var(--gold-2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+  .info-item .lbl{font-size:.78rem;color:var(--gold-2);margin-bottom:3px;font-family:var(--font-body);}
+  html[lang="en"] .info-item .lbl{letter-spacing:1.5px;text-transform:uppercase;}
+  .info-item .val{color:var(--ink-2);font-size:1rem;direction:ltr;text-align:start;font-family:var(--font-body);}
+  .info-item .val.rtl{direction:rtl;}
+  .map{height:200px;border:1px solid var(--line);border-radius:3px;background:
+    repeating-linear-gradient(0deg,#efece5,#efece5 1px,transparent 1px,transparent 26px),
+    repeating-linear-gradient(90deg,#efece5,#efece5 1px,transparent 1px,transparent 26px),
+    var(--surface-2);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);}
+  .map svg{width:30px;height:30px;stroke:var(--gold-2);fill:none;stroke-width:1.5;}
+  .map span{font-size:.85rem;font-family:var(--font-body);}
+
+  /* ---------- Footer ---------- */
+  .footer{background:var(--ink);color:#b9b3a8;padding:64px 0 0;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:46px;padding-bottom:46px;}
+  .footer .brand-mark circle,.footer .brand-mark line,.footer .brand-mark path{stroke:var(--gold);}
+  .f-brand .brand{margin-bottom:18px;}
+  .f-brand .b-name{color:#f3eee4;font-size:1.4rem;font-family:var(--font-display);}
+  .f-brand .b-tag{color:var(--gold);}
+  .f-brand p{font-size:.92rem;line-height:1.8;max-width:320px;}
+  .footer h4{color:#f3eee4;font-size:1.05rem;margin-bottom:20px;font-family:var(--font-display);}
+  .footer ul{list-style:none;}
+  .footer ul li{margin-bottom:12px;}
+  .footer ul a,.footer .f-contact p{font-size:.92rem;color:#b9b3a8;transition:color .2s ease;}
+  .footer ul a:hover{color:var(--gold);}
+  .f-contact p{margin-bottom:12px;direction:ltr;text-align:start;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:22px 0;text-align:center;font-size:.85rem;color:#8a857c;}
+
+  /* ---------- Reveal animation ---------- */
+  html.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;}
+  html.js .reveal.in{opacity:1;transform:none;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .about-grid,.contact-grid{grid-template-columns:1fr;gap:42px;}
+    .practice-grid,.team-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:760px){
+    .hamburger{display:flex;}
+    .nav-links{
+      position:absolute;top:var(--nav-h);inset-inline-start:0;right:0;flex-direction:column;
+      background:var(--bg);border-bottom:1px solid var(--line);padding:18px 28px;gap:18px;
+      align-items:flex-start;display:none;box-shadow:0 12px 26px rgba(22,32,46,.1);
+    }
+    .nav-links.open{display:flex;}
+    .nav-right{gap:14px;}
+    section{padding:66px 0;}
+  }
+  @media (max-width:560px){
+    .practice-grid,.team-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .values{grid-template-columns:1fr;}
+    .hero-cta{flex-direction:column;}
+    .hero-cta .btn{width:100%;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#home" class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="none" stroke="var(--gold)" stroke-width="1.3"/>
+        <g stroke="var(--gold)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="24" cy="13.5" r="1.4" fill="var(--gold)"/>
+          <line x1="24" y1="15" x2="24" y2="34"/>
+          <line x1="13" y1="18" x2="35" y2="18"/>
+          <line x1="13" y1="18" x2="10.5" y2="25"/>
+          <line x1="13" y1="18" x2="15.5" y2="25"/>
+          <path d="M9 25 a4 3 0 0 0 8 0"/>
+          <line x1="35" y1="18" x2="32.5" y2="25"/>
+          <line x1="35" y1="18" x2="37.5" y2="25"/>
+          <path d="M31 25 a4 3 0 0 0 8 0"/>
+          <line x1="19" y1="34" x2="29" y2="34"/>
+          <path d="M21 34 L19.5 38 L28.5 38 L27 34"/>
+        </g>
+      </svg>
+      <span class="brand-text">
+        <span class="b-name" data-ar="أبو السعود" data-en="Abou El Saoud">أبو السعود</span>
+        <span class="b-tag" data-ar="محامون ومستشارون" data-en="Lawyers &amp; Consultants">محامون ومستشارون</span>
+      </span>
+    </a>
+
+    <div class="nav-right">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+        <li><a href="#about" data-ar="عن المكتب" data-en="About">عن المكتب</a></li>
+        <li><a href="#practice" data-ar="مجالات الممارسة" data-en="Practice">مجالات الممارسة</a></li>
+        <li><a href="#team" data-ar="فريق العمل" data-en="Team">فريق العمل</a></li>
+        <li><a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a></li>
+      </ul>
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section id="home" class="hero">
+  <div class="container">
+    <svg class="hero-mark" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="95" fill="none" stroke="var(--gold)" stroke-width="1.6"/>
+      <circle cx="100" cy="100" r="80" fill="none" stroke="var(--gold)" stroke-width="0.9" opacity="0.7"/>
+      <circle cx="100" cy="14" r="2" fill="var(--gold)"/>
+      <circle cx="100" cy="186" r="2" fill="var(--gold)"/>
+      <g stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="100" cy="50" r="3" fill="var(--gold)"/>
+        <line x1="100" y1="53" x2="100" y2="112"/>
+        <line x1="66" y1="61" x2="134" y2="61"/>
+        <line x1="66" y1="61" x2="59" y2="86"/>
+        <line x1="66" y1="61" x2="73" y2="86"/>
+        <path d="M53 86 a13 9 0 0 0 26 0"/>
+        <line x1="134" y1="61" x2="127" y2="86"/>
+        <line x1="134" y1="61" x2="141" y2="86"/>
+        <path d="M121 86 a13 9 0 0 0 26 0"/>
+        <line x1="85" y1="112" x2="115" y2="112"/>
+        <path d="M89 112 L85 121 L115 121 L111 112"/>
+      </g>
+      <text x="100" y="151" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="33" font-weight="700" letter-spacing="4" fill="var(--ink)">AES</text>
+    </svg>
+
+    <p class="hero-eyebrow" data-ar="مكتب محاماة واستشارات قانونية" data-en="Law &amp; Legal Consultancy Firm">مكتب محاماة واستشارات قانونية</p>
+    <h1 class="hero-name" data-ar="مكتب أبو السعود" data-en="Abou El Saoud">مكتب أبو السعود</h1>
+    <p class="hero-tag" data-ar="محامون ومستشارون" data-en="Lawyers &amp; Legal Consultants">محامون ومستشارون</p>
+    <div class="hero-divider"></div>
+    <p class="hero-statement" data-ar="خبرة قانونية موثوقة واستشارات دقيقة تحمي مصالحكم وتصون حقوقكم، نرافقكم في كل مرحلة من مراحل التقاضي والتعاقد." data-en="Trusted legal expertise and precise counsel that protect your interests and safeguard your rights, standing by you at every stage of litigation and contracting.">خبرة قانونية موثوقة واستشارات دقيقة تحمي مصالحكم وتصون حقوقكم، نرافقكم في كل مرحلة من مراحل التقاضي والتعاقد.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary" data-ar="احجز استشارة" data-en="Book a Consultation">احجز استشارة</a>
+      <a href="#practice" class="btn btn-outline" data-ar="مجالات الممارسة" data-en="Our Practice Areas">مجالات الممارسة</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-body reveal">
+        <p class="eyebrow" data-ar="من نحن" data-en="Who We Are">من نحن</p>
+        <h2 class="section-title" data-ar="عن المكتب" data-en="About the Firm">عن المكتب</h2>
+        <p data-ar="مكتب أبو السعود مكتب متخصّص في تقديم الخدمات القانونية والاستشارية للأفراد والشركات. نجمع بين الخبرة العملية والفهم العميق للقانون المصري لنقدّم حلولًا قانونية عملية وموثوقة." data-en="Abou El Saoud is a firm specialized in providing legal and consultancy services to individuals and businesses. We combine practical experience with a deep understanding of Egyptian law to deliver reliable, practical solutions.">مكتب أبو السعود مكتب متخصّص في تقديم الخدمات القانونية والاستشارية للأفراد والشركات. نجمع بين الخبرة العملية والفهم العميق للقانون المصري لنقدّم حلولًا قانونية عملية وموثوقة.</p>
+        <p data-ar="نؤمن بأن لكل قضية خصوصيتها، ولذلك نبني علاقتنا بعملائنا على الثقة والوضوح والمتابعة الدقيقة حتى تحقيق أفضل النتائج الممكنة." data-en="We believe every case is unique, and so we build our client relationships on trust, clarity, and meticulous follow-through until the best possible outcome is achieved.">نؤمن بأن لكل قضية خصوصيتها، ولذلك نبني علاقتنا بعملائنا على الثقة والوضوح والمتابعة الدقيقة حتى تحقيق أفضل النتائج الممكنة.</p>
+      </div>
+      <div class="values reveal">
+        <div class="value">
+          <div class="value-mark"></div>
+          <h4 data-ar="النزاهة" data-en="Integrity">النزاهة</h4>
+          <p data-ar="نلتزم بأعلى المعايير المهنية والأخلاقية في كل قضية." data-en="We uphold the highest professional and ethical standards in every case.">نلتزم بأعلى المعايير المهنية والأخلاقية في كل قضية.</p>
+        </div>
+        <div class="value">
+          <div class="value-mark"></div>
+          <h4 data-ar="الخبرة" data-en="Expertise">الخبرة</h4>
+          <p data-ar="فهم عميق للقانون المصري وخبرة عملية في التقاضي والتعاقد." data-en="Deep knowledge of Egyptian law and practical litigation experience.">فهم عميق للقانون المصري وخبرة عملية في التقاضي والتعاقد.</p>
+        </div>
+        <div class="value">
+          <div class="value-mark"></div>
+          <h4 data-ar="السرّية" data-en="Confidentiality">السرّية</h4>
+          <p data-ar="نحفظ خصوصية عملائنا وأسرارهم بسرّية تامة دون استثناء." data-en="We protect our clients' privacy and matters with absolute confidentiality.">نحفظ خصوصية عملائنا وأسرارهم بسرّية تامة دون استثناء.</p>
+        </div>
+        <div class="value">
+          <div class="value-mark"></div>
+          <h4 data-ar="الالتزام" data-en="Commitment">الالتزام</h4>
+          <p data-ar="نرافق عملاءنا خطوة بخطوة حتى تحقيق الهدف المنشود." data-en="We stand by our clients step by step until the desired goal is reached.">نرافق عملاءنا خطوة بخطوة حتى تحقيق الهدف المنشود.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CREDO BAND ===== -->
+<section class="credo">
+  <div class="container">
+    <p class="credo-text" data-ar="العدالة لا تتجزأ، والحق لا يضيع ما دام له من يطالب به." data-en="Justice is indivisible, and a right is never lost so long as someone stands to claim it.">العدالة لا تتجزأ، والحق لا يضيع ما دام له من يطالب به.</p>
+    <p class="credo-attr" data-ar="مبدأ المكتب" data-en="Our Credo">مبدأ المكتب</p>
+  </div>
+</section>
+
+<!-- ===== PRACTICE AREAS ===== -->
+<section id="practice" class="practice">
+  <div class="container">
+    <div class="center reveal">
+      <p class="eyebrow" data-ar="خدماتنا" data-en="Our Expertise">خدماتنا</p>
+      <h2 class="section-title" data-ar="مجالات الممارسة" data-en="Practice Areas">مجالات الممارسة</h2>
+      <p class="section-intro" data-ar="نقدّم خدمات قانونية متكاملة في مختلف فروع القانون، مدعومة بخبرة عملية وفهم دقيق للواقع القضائي المصري." data-en="We provide comprehensive legal services across the main branches of law, backed by practical experience and a precise grasp of Egyptian judicial practice.">نقدّم خدمات قانونية متكاملة في مختلف فروع القانون، مدعومة بخبرة عملية وفهم دقيق للواقع القضائي المصري.</p>
+    </div>
+    <div class="practice-grid">
+      <div class="pcard reveal">
+        <span class="pnum" data-ar="٠١" data-en="01">٠١</span>
+        <div class="pnum-rule"></div>
+        <h3 data-ar="القانون المدني" data-en="Civil Law">القانون المدني</h3>
+        <p data-ar="المنازعات المدنية، التعويضات، صياغة العقود ومراجعتها، والمسؤولية المدنية." data-en="Civil disputes, compensation, drafting and reviewing contracts, and civil liability.">المنازعات المدنية، التعويضات، صياغة العقود ومراجعتها، والمسؤولية المدنية.</p>
+      </div>
+      <div class="pcard reveal">
+        <span class="pnum" data-ar="٠٢" data-en="02">٠٢</span>
+        <div class="pnum-rule"></div>
+        <h3 data-ar="القانون التجاري والشركات" data-en="Commercial &amp; Corporate Law">القانون التجاري والشركات</h3>
+        <p data-ar="تأسيس الشركات، العقود التجارية، المنازعات التجارية، والاستشارات للأعمال." data-en="Company formation, commercial contracts, trade disputes, and business advisory.">تأسيس الشركات، العقود التجارية، المنازعات التجارية، والاستشارات للأعمال.</p>
+      </div>
+      <div class="pcard reveal">
+        <span class="pnum" data-ar="٠٣" data-en="03">٠٣</span>
+        <div class="pnum-rule"></div>
+        <h3 data-ar="الأحوال الشخصية" data-en="Family Law">الأحوال الشخصية</h3>
+        <p data-ar="قضايا الزواج والطلاق، النفقة والحضانة، الميراث، وإثبات النسب." data-en="Marriage and divorce, alimony and custody, inheritance, and lineage matters.">قضايا الزواج والطلاق، النفقة والحضانة، الميراث، وإثبات النسب.</p>
+      </div>
+      <div class="pcard reveal">
+        <span class="pnum" data-ar="٠٤" data-en="04">٠٤</span>
+        <div class="pnum-rule"></div>
+        <h3 data-ar="القانون الجنائي" data-en="Criminal Law">القانون الجنائي</h3>
+        <p data-ar="الدفاع والتمثيل أمام النيابة والمحاكم الجنائية بجميع درجاتها." data-en="Defense and representation before the prosecution and criminal courts at all levels.">الدفاع والتمثيل أمام النيابة والمحاكم الجنائية بجميع درجاتها.</p>
+      </div>
+      <div class="pcard reveal">
+        <span class="pnum" data-ar="٠٥" data-en="05">٠٥</span>
+        <div class="pnum-rule"></div>
+        <h3 data-ar="القانون العقاري" data-en="Real Estate Law">القانون العقاري</h3>
+        <p data-ar="نزاعات الملكية، التسجيل العقاري، عقود البيع والإيجار، والتطوير العقاري." data-en="Ownership disputes, property registration, sale and lease contracts, and development.">نزاعات الملكية، التسجيل العقاري، عقود البيع والإيجار، والتطوير العقاري.</p>
+      </div>
+      <div class="pcard reveal">
+        <span class="pnum" data-ar="٠٦" data-en="06">٠٦</span>
+        <div class="pnum-rule"></div>
+        <h3 data-ar="التحكيم وفضّ المنازعات" data-en="Arbitration &amp; Dispute Resolution">التحكيم وفضّ المنازعات</h3>
+        <p data-ar="التحكيم المحلي والدولي، الوساطة، والتسوية البديلة للمنازعات." data-en="Domestic and international arbitration, mediation, and alternative dispute resolution.">التحكيم المحلي والدولي، الوساطة، والتسوية البديلة للمنازعات.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TEAM ===== -->
+<section id="team" class="team">
+  <div class="container">
+    <div class="center reveal">
+      <p class="eyebrow" data-ar="فريقنا" data-en="Our Team">فريقنا</p>
+      <h2 class="section-title" data-ar="فريق العمل" data-en="Our Team">فريق العمل</h2>
+      <p class="section-intro" data-ar="نخبة من المحامين والمستشارين القانونيين يجمعهم الالتزام بمصلحة العميل والتميّز المهني." data-en="A select team of lawyers and legal consultants united by dedication to the client's interest and professional excellence.">نخبة من المحامين والمستشارين القانونيين يجمعهم الالتزام بمصلحة العميل والتميّز المهني.</p>
+    </div>
+    <div class="team-grid">
+      <div class="member reveal">
+        <div class="avatar"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="18" r="8"/><path d="M8 42c0-9 7.2-14 16-14s16 5 16 14z"/></svg></div>
+        <p class="m-name" data-ar="[ الاسم ]" data-en="[ Full Name ]">[ الاسم ]</p>
+        <p class="m-role" data-ar="المؤسس والمدير" data-en="Founder &amp; Managing Partner">المؤسس والمدير</p>
+      </div>
+      <div class="member reveal">
+        <div class="avatar"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="18" r="8"/><path d="M8 42c0-9 7.2-14 16-14s16 5 16 14z"/></svg></div>
+        <p class="m-name" data-ar="[ الاسم ]" data-en="[ Full Name ]">[ الاسم ]</p>
+        <p class="m-role" data-ar="محامٍ أول" data-en="Senior Associate">محامٍ أول</p>
+      </div>
+      <div class="member reveal">
+        <div class="avatar"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="18" r="8"/><path d="M8 42c0-9 7.2-14 16-14s16 5 16 14z"/></svg></div>
+        <p class="m-name" data-ar="[ الاسم ]" data-en="[ Full Name ]">[ الاسم ]</p>
+        <p class="m-role" data-ar="مستشار قانوني" data-en="Legal Consultant">مستشار قانوني</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="center reveal">
+      <p class="eyebrow" data-ar="تواصل" data-en="Get in Touch">تواصل</p>
+      <h2 class="section-title" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</h2>
+      <p class="section-intro" data-ar="نسعد بالاستماع إليكم. اترك رسالتك وسيتواصل معك فريقنا في أقرب وقت." data-en="We would be glad to hear from you. Leave a message and our team will reach out shortly.">نسعد بالاستماع إليكم. اترك رسالتك وسيتواصل معك فريقنا في أقرب وقت.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-form reveal">
+        <div class="field">
+          <label data-ar="الاسم" data-en="Full Name">الاسم</label>
+          <input type="text" id="f-name" data-ar-ph="اكتب اسمك الكامل" data-en-ph="Enter your full name">
+        </div>
+        <div class="field">
+          <label data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+          <input type="email" id="f-email" data-ar-ph="example@email.com" data-en-ph="example@email.com">
+        </div>
+        <div class="field">
+          <label data-ar="رقم الهاتف" data-en="Phone Number">رقم الهاتف</label>
+          <input type="tel" id="f-phone" data-ar-ph="+20 1X XXX XXXX" data-en-ph="+20 1X XXX XXXX">
+        </div>
+        <div class="field">
+          <label data-ar="موضوع الاستشارة" data-en="Your Message">موضوع الاستشارة</label>
+          <textarea id="f-msg" data-ar-ph="اشرح لنا موضوعك باختصار..." data-en-ph="Briefly describe your matter..."></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="sendMessage()" data-ar="إرسال الرسالة" data-en="Send Message">إرسال الرسالة</button>
+        <p id="form-note"></p>
+      </div>
+
+      <div class="contact-info reveal">
+        <ul class="info-list">
+          <li class="info-item">
+            <span class="info-icon"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+            <div>
+              <p class="lbl" data-ar="العنوان" data-en="Address">العنوان</p>
+              <p class="val rtl" data-ar="[ عنوان المكتب ]، القاهرة، مصر" data-en="[ Office Address ], Cairo, Egypt">[ عنوان المكتب ]، القاهرة، مصر</p>
+            </div>
+          </li>
+          <li class="info-item">
+            <span class="info-icon"><svg viewBox="0 0 24 24"><path d="M5 4h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 3 6 2 2 0 0 1 5 4z"/></svg></span>
+            <div>
+              <p class="lbl" data-ar="الهاتف" data-en="Phone">الهاتف</p>
+              <p class="val">+20 1X XXX XXXX</p>
+            </div>
+          </li>
+          <li class="info-item">
+            <span class="info-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg></span>
+            <div>
+              <p class="lbl" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</p>
+              <p class="val">info@aboulsaoud-law.com</p>
+            </div>
+          </li>
+          <li class="info-item">
+            <span class="info-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div>
+              <p class="lbl" data-ar="ساعات العمل" data-en="Working Hours">ساعات العمل</p>
+              <p class="val rtl" data-ar="السبت – الخميس · ٩:٠٠ ص – ٥:٠٠ م" data-en="Sat – Thu · 9:00 AM – 5:00 PM">السبت – الخميس · ٩:٠٠ ص – ٥:٠٠ م</p>
+            </div>
+          </li>
+        </ul>
+        <div class="map">
+          <svg viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <span data-ar="موقع المكتب على الخريطة" data-en="Office Location on Map">موقع المكتب على الخريطة</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="f-brand">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="none" stroke="var(--gold)" stroke-width="1.3"/>
+            <g stroke="var(--gold)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="24" cy="13.5" r="1.4" fill="var(--gold)"/>
+              <line x1="24" y1="15" x2="24" y2="34"/>
+              <line x1="13" y1="18" x2="35" y2="18"/>
+              <line x1="13" y1="18" x2="10.5" y2="25"/>
+              <line x1="13" y1="18" x2="15.5" y2="25"/>
+              <path d="M9 25 a4 3 0 0 0 8 0"/>
+              <line x1="35" y1="18" x2="32.5" y2="25"/>
+              <line x1="35" y1="18" x2="37.5" y2="25"/>
+              <path d="M31 25 a4 3 0 0 0 8 0"/>
+              <line x1="19" y1="34" x2="29" y2="34"/>
+              <path d="M21 34 L19.5 38 L28.5 38 L27 34"/>
+            </g>
+          </svg>
+          <span class="brand-text">
+            <span class="b-name" data-ar="أبو السعود" data-en="Abou El Saoud">أبو السعود</span>
+            <span class="b-tag" data-ar="محامون ومستشارون" data-en="Lawyers &amp; Consultants">محامون ومستشارون</span>
+          </span>
+        </div>
+        <p data-ar="مكتب متخصّص في الخدمات القانونية والاستشارية للأفراد والشركات، نضع خبرتنا في خدمة حقوقكم." data-en="A firm specialized in legal and consultancy services for individuals and businesses, putting our expertise in service of your rights.">مكتب متخصّص في الخدمات القانونية والاستشارية للأفراد والشركات، نضع خبرتنا في خدمة حقوقكم.</p>
+      </div>
+      <div>
+        <h4 data-ar="روابط سريعة" data-en="Quick Links">روابط سريعة</h4>
+        <ul>
+          <li><a href="#about" data-ar="عن المكتب" data-en="About">عن المكتب</a></li>
+          <li><a href="#practice" data-ar="مجالات الممارسة" data-en="Practice Areas">مجالات الممارسة</a></li>
+          <li><a href="#team" data-ar="فريق العمل" data-en="Team">فريق العمل</a></li>
+          <li><a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div class="f-contact">
+        <h4 data-ar="تواصل" data-en="Contact">تواصل</h4>
+        <p>+20 1X XXX XXXX</p>
+        <p>info@aboulsaoud-law.com</p>
+        <p style="direction:rtl;" data-ar="القاهرة، مصر" data-en="Cairo, Egypt">القاهرة، مصر</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p data-ar="© ٢٠٢٦ مكتب أبو السعود. جميع الحقوق محفوظة." data-en="© 2026 Abou El Saoud. All rights reserved.">© ٢٠٢٦ مكتب أبو السعود. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  let currentLang = 'ar';
+
+  function applyText(lang){
+    document.querySelectorAll('[data-ar]').forEach(function(el){
+      var v = el.getAttribute('data-' + lang);
+      if(v !== null) el.textContent = v;
+    });
+    document.querySelectorAll('[data-ar-ph]').forEach(function(el){
+      var v = el.getAttribute('data-' + lang + '-ph');
+      if(v !== null) el.placeholder = v;
+    });
+  }
+
+  function setLang(lang){
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    applyText(lang);
+    document.getElementById('langBtn').textContent = (lang === 'ar') ? 'EN' : 'العربية';
+  }
+
+  function toggleLang(){
+    setLang(currentLang === 'ar' ? 'en' : 'ar');
+  }
+
+  function toggleMenu(){
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Close mobile menu when a link is tapped
+  document.querySelectorAll('#navLinks a').forEach(function(a){
+    a.addEventListener('click', function(){
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // Nav shadow on scroll
+  window.addEventListener('scroll', function(){
+    var nav = document.getElementById('nav');
+    if(window.scrollY > 20) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  // Contact form (local confirmation only — no data is sent anywhere)
+  function sendMessage(){
+    var name = document.getElementById('f-name').value.trim();
+    var note = document.getElementById('form-note');
+    if(!name){
+      note.textContent = (currentLang === 'ar') ? 'الرجاء إدخال اسمك أولًا.' : 'Please enter your name first.';
+      note.style.color = 'var(--gold-2)';
+      return;
+    }
+    note.textContent = (currentLang === 'ar')
+      ? 'شكرًا لك. تم استلام رسالتك وسنتواصل معك قريبًا.'
+      : 'Thank you. Your message has been received and we will contact you soon.';
+    note.style.color = 'var(--ink)';
+    ['f-name','f-email','f-phone','f-msg'].forEach(function(id){ document.getElementById(id).value = ''; });
+  }
+
+  // Reveal-on-scroll
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // Active nav link highlight
+  var sections = document.querySelectorAll('section[id]');
+  var navA = document.querySelectorAll('#navLinks a');
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 120;
+    sections.forEach(function(s){
+      var top = s.offsetTop, h = s.offsetHeight, id = s.getAttribute('id');
+      if(pos >= top && pos < top + h){
+        navA.forEach(function(a){
+          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  });
+
+  // Init
+  setLang('ar');
+</script>
+</body>
+</html>
